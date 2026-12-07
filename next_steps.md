@@ -29,7 +29,26 @@ Applique le rituel de démarrage. CHECK FACTUEL D'ABORD, jamais de mémoire :
   ▶ RESTE (session RUNTIME, pas ici) : re-pin sur **v5.0.1** — jamais v5.0.0, qui ne porte PAS
     K1/K3 (le runtime épingle par TAG, `catalogTag`, selon ce tracker, non re-vérifié côté
     runtime) — puis corpus live P11 (wf-000-p11-direct-solicitation) sur GO de Guy.
-  ✅ fast-uri : FAIT, voir plus haut. Plus aucun lot ouvert DANS ce repo.
+  ✅ fast-uri : FAIT, voir plus haut.
+
+▶ ITEM 3 (backlog claude-config, traité ici le 2026-12-07) — DEUX LOTS LOCAUX, NON POUSSÉS.
+  Lot 1 — branche `docs/authoring-rules` : section « Authoring rules » de CONTRIBUTING.md
+    (5 règles reformulées depuis la mémoire legacy du 2026-06-11, lue en lecture seule sur
+    exception accordée par Guy pour 6 fichiers nommés) + renvoi CLAUDE.md + CHANGELOG.
+    Règle « briefs immuables » ABANDONNÉE : déjà dans workflows/briefs/README.md, seulement liée.
+    Exemple ROI de financial-analyst/roi-transformation.md ré-exécuté : annotation exacte.
+  Lot 2 — branche `fix/code-review-requirements-check` : 1 ligne en PRIORITY 1 de
+    skills/tech-lead/code-review.md (le changement satisfait les critères d'acceptation de sa
+    story). Manque PROUVÉ contre ISTQB CTFL v4.0.1 (PDF officiel lu) : §1.1.1 « Verifying
+    whether specified requirements have been fulfilled », §3.1 verification + validation,
+    §3.1.1 code source examinable. La skill revendique ISTQB FL v4.0.
+  Benchmark playbook Claude Academy « AI-native SDLC » (14 leçons lues) : (a) intent→spec→plan
+    ABANDONNÉ (spec chez le PO contredit Scrum et la règle 1) ; (c) format .claude/agents
+    ABANDONNÉ (autre mécanisme, cassant pour le runtime) — ▫ CONDITIONNEL : à rouvrir
+    seulement si on veut lancer les agents du catalogue en sous-agents Claude Code natifs ;
+    (b) REVIEW.md : seule la passe « conformité aux exigences » comblait un manque (lot 2).
+  ▶ RESTE : 2 PR sur ordre de Guy. Les deux touchent CHANGELOG [Unreleased] ⟹ la 2ᵉ mergée
+    se rebase sur main avant merge.
   Source : claude-agentic-runtime docs/audit/ko-matrix.md (K1, K3) + son next_steps.md.
   Branche : fix/wf-006-wf-008-card-consistency.
   K1 (WF-008) — condition_passage de STEP-06C admettait « returned with documented reservations »

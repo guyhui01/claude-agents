@@ -15,6 +15,13 @@
   `fast-uri: ^3.0.1`, so `npm audit fix` resolves it inside the declared range: no
   `overrides`, no `--force`, `ajv` unchanged. `npm audit` = 0.
 
+### 🐛 Fixed
+- **`tech-lead/code-review.md` now checks the change against its requirements.** The
+  checklist covered bugs, security, readability, design, performance and tests, but never
+  asked whether the change does what its User Story requires. The skill claims ISTQB
+  CTFL v4.0, whose objectives include "verifying whether specified requirements have been
+  fulfilled" (syllabus v4.0.1, §1.1.1). One line added at the top of PRIORITY 1.
+
 ### 📝 Documentation
 - **`CLAUDE.md` branch protection matched to the live rulesets.** It allowed direct
   commits to `main` and listed "require linear history"; the `require-pr` ruleset in

@@ -8,6 +8,7 @@ Run effective code reviews: spot logic, security, performance and readability de
 
 ```
 PRIORITY 1 — Correctness (potential bugs)
+  □ The change fulfills its User Story: every acceptance criterion met, nothing unrequested added
   □ Logic is correct and covers all edge cases
   □ No possible null pointer / undefined / division by zero
   □ Explicit error handling (try/catch, error results)

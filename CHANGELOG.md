@@ -23,6 +23,13 @@
   fulfilled" (syllabus v4.0.1, §1.1.1). One line added at the top of PRIORITY 1.
 
 ### 📝 Documentation
+- **Authoring rules written down in `CONTRIBUTING.md`.** Five content rules applied so
+  far but recorded nowhere in the repo: agile vs V-model deliverables kept apart,
+  generalist content (with the agent activation lines kept by decision), maintenance
+  before exhaustiveness, method conformity checked against the existing
+  `audit-conformite-methodo.md` checklist, and worked examples taken from an actual run.
+  The brief-immutability rule already lives in `workflows/briefs/README.md` and is only
+  linked. `CLAUDE.md` points to the new section.
 - **`CLAUDE.md` branch protection matched to the live rulesets.** It allowed direct
   commits to `main` and listed "require linear history"; the `require-pr` ruleset in
   fact requires a pull request (admins can bypass it), and no linear-history rule is set.

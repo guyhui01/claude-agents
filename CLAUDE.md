@@ -73,6 +73,7 @@ claude-agents/
 - **Quick start**: see `START.md`
 - **Full catalog**: see `README.md`
 - **Workflows**: see `workflows/README.md`
+- **Authoring rules** (content of agents, skills, workflows): see `CONTRIBUTING.md`
 - **MCP servers**: see `mcp-servers/README.md`
 - **Global user memory**: `~/.claude/CLAUDE.md`
 - **Conversational auto memory**: `~/.claude/projects/.../memory/MEMORY.md`

@@ -30,6 +30,46 @@ drift. Extend an existing guard rather than duplicating its scope.
 
 ---
 
+## Authoring rules
+
+These rules govern the *content* of agents, skills, and workflows. The gates above do not
+check them; they are applied at authoring time and at review.
+
+1. **Keep agile and V-model deliverables apart.** Scrum and SAFe skills (`skills/scrum/`,
+   `skills/safe/`) hold only deliverables those frameworks define: vision, roadmap, Epics,
+   Features, User Stories, acceptance criteria, DoR/DoD, Sprint Review. V-model
+   deliverables (functional specifications, requirements documents, business acceptance
+   testing) belong to `skills/business-analyst/`; QA skills may reference them as
+   requirement sources. Test before adding a skill to `scrum/` or `safe/`: *is this
+   deliverable defined by the Scrum Guide 2020, the Scrum.org PSPO curriculum, or SAFe
+   POPM?* If not, it goes elsewhere. Cross-links between the two worlds are fine; merged
+   content is not.
+2. **Write for any product owner, business analyst, or consultant.** Skill, workflow, and
+   example content must be usable without knowing the catalog's author: market-representative
+   sectors and figures, standard vocabulary (Scrum.org, SAFe, BABOK, PMBOK), no client
+   names. Exception, kept by decision: the activation line naming Guy HUI-BON-HOA in
+   `AGENT-*.md` is a personal activation profile, not teaching content. Reusers replace the
+   name; do not remove these lines in a generalization sweep.
+3. **Maintenance before exhaustiveness.** Add an agent, skill, or workflow only for a
+   documented mission use case. Do not ship bulk bundles (cross-links across all skills,
+   source URLs on skills nobody uses): each one is a coherence debt at the next framework
+   update. Before a large change, ask whether it makes the catalog harder to maintain; if
+   it does, justify it with demonstrated operational value.
+4. **Check method conformity before producing.** Any workflow step, brief, agent, or skill
+   must conform to the certification it claims. Check it against
+   [`skills/critique-conformite/audit-conformite-methodo.md`](skills/critique-conformite/audit-conformite-methodo.md)
+   before writing, not after; that checklist is the reference, so do not copy its
+   checkpoints elsewhere.
+5. **Worked examples come from an actual run.** In any skill that computes (code,
+   financial formula, ROI/NPV/IRR, EVM, scoring), every annotated result is obtained by
+   running the code or formula on the declared inputs, never typed by hand. An audit
+   recomputes each example itself rather than trusting the annotation.
+
+Workflow briefs follow their own immutability rule: see
+[`workflows/briefs/README.md`](workflows/briefs/README.md).
+
+---
+
 ## Catalog versioning policy
 
 ### Rule — a single coherent snapshot

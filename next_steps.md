@@ -21,6 +21,25 @@ Applique le rituel de démarrage. CHECK FACTUEL D'ABORD, jamais de mémoire :
   ⚠ `main` exige une PR (ruleset `require-pr`) ; un push direct passe en « Bypassed rule
   violations » (admin). Même un commit de tracker passe par une PR — CLAUDE.md corrigé en ce sens.
 
+✅ ITEM 3 (backlog claude-config) — CLOS le 2026-12-07, 2 PR mergées en squash.
+  PR #23 (`c37d13f`) — 1 ligne en PRIORITY 1 de skills/tech-lead/code-review.md (le
+    changement satisfait les critères d'acceptation de sa story). Manque PROUVÉ contre ISTQB
+    CTFL v4.0.1 (PDF officiel lu) : §1.1.1 « Verifying whether specified requirements have
+    been fulfilled », §3.1 verification + validation, §3.1.1 code source examinable. La skill
+    revendique ISTQB FL v4.0.
+  PR #22 — section « Authoring rules » de CONTRIBUTING.md (5 règles reformulées depuis la
+    mémoire legacy du 2026-06-11, lue en lecture seule sur exception accordée par Guy pour
+    6 fichiers nommés) + renvoi CLAUDE.md + CHANGELOG + ce bloc. Règle « briefs immuables »
+    ABANDONNÉE : déjà dans workflows/briefs/README.md, seulement liée. Exemple ROI de
+    financial-analyst/roi-transformation.md ré-exécuté : annotation exacte.
+  Benchmark playbook Claude Academy « AI-native SDLC » (14 leçons lues) : (a) intent→spec→plan
+    ABANDONNÉ (spec chez le PO contredit Scrum et la règle 1) ; (c) format .claude/agents
+    ABANDONNÉ (autre mécanisme, cassant pour le runtime) — ▫ CONDITIONNEL : à rouvrir
+    seulement si on veut lancer les agents du catalogue en sous-agents Claude Code natifs ;
+    (b) REVIEW.md : seule la passe « conformité aux exigences » comblait un manque (#23).
+  Pas de tag : docs + 1 skill modifiée (table CLAUDE.md). ▶ RESTE hors repo : marquer
+    l'item 3 fait dans le tracker claude-config, depuis une session claude-config.
+
 ▶ CHANTIER EN COURS (ouvert 2026-11-23) — UNE PR catalogue, tranchée par Guy.
   ✅ PR #18 MERGÉE en squash (`e8b76d2`) le 2026-11-23 ; CI main verte, 4 gates lues au log.
   ✅ v5.0.1 RELEASÉE le 2026-11-23 : PR #19 squash `21dec9b`, tag annoté `v5.0.1` sur ce commit,

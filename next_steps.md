@@ -11,7 +11,7 @@
 Reprise session — catalogue /Users/guyhui/CLAUDE/claude-agents (repo guyhui01/claude-agents, checkout canonique unique).
 Applique le rituel de démarrage. CHECK FACTUEL D'ABORD, jamais de mémoire :
   git -C /Users/guyhui/CLAUDE/claude-agents status -sb   ·   git describe --tags
-  npm run validate:sidecar   (attendu : ✓ 85 asset(s), catalog v5.0.1)
+  npm run validate:sidecar   (attendu : ✓ 85 asset(s), catalog v5.1.0)
   npm run validate:skill-mapping  (attendu : ✓ 425 fichiers ↔ 428 lignes × 38 agents)
   npm audit                  (attendu : found 0 vulnerabilities)
   ✅ 2026-11-23 : fast-uri 3.1.8 → 3.1.9 — PR #20 squash `fa94dc4`, CI main run 45265741011 verte
@@ -21,15 +21,18 @@ Applique le rituel de démarrage. CHECK FACTUEL D'ABORD, jamais de mémoire :
   ⚠ `main` exige une PR (ruleset `require-pr`) ; un push direct passe en « Bypassed rule
   violations » (admin). Même un commit de tracker passe par une PR — CLAUDE.md corrigé en ce sens.
 
-▶ LOT « MODÈLES 5.6 » (décidé par Guy le 2026-12-26) — branche `refactor/models-5-6`, commit local.
+▶ LOT « MODÈLES 5.6 » (décidé par Guy le 2026-12-26) — MERGÉ : PR #24, squash `8014580`,
+  CI main run 51962591416 verte (4 gates lues au log). Publié par la release v5.1.0 (vérifier :
+  `gh release view v5.1.0`).
   Fait : opus-4-8 et opus-5-5 → opus-5-6, sonnet-5 → sonnet-5-6 (cartes, skills, START, CLAUDE) ;
-  lectures `content[0]` corrigées. Détail et exclusions : CHANGELOG [Unreleased].
-  ▶ RESTE : push + PR sur ordre de Guy. Puis release, re-pin et smoke live côté RUNTIME :
+  lectures `content[0]` corrigées. Détail et exclusions : CHANGELOG [5.1.0].
+  ▶ RESTE, en session RUNTIME : re-pin sur **v5.1.0**, puis smoke live sur GO de Guy :
     le runtime lit ces champs et sa compatibilité 5.6 n'est PAS vérifiée (réflexion toujours
     active, `tool_choice` forcé refusé en 400).
   ⚠ DONNÉES CLIENT : Opus 5.6 impose 30 jours de rétention sauf accord zéro rétention, et la 5.6
     n'a pas de profil Bedrock `eu` (doc Anthropic, 2026-12-26). À peser avant un run WF-008 réel.
-  ▫ À DÉCIDER : Haiku 4.5 → 5.5 et Fable 5 → 5.2, non couverts par la décision.
+  ⛔ DÉCIDÉ par Guy le 2026-12-26 : Haiku 4.5 et Fable 5 restent tels quels, pas d'actualité —
+    ne pas re-proposer.
 
 ✅ ITEM 3 (backlog claude-config) — CLOS le 2026-12-07, 2 PR mergées en squash.
   PR #23 (`c37d13f`) — 1 ligne en PRIORITY 1 de skills/tech-lead/code-review.md (le
@@ -55,7 +58,7 @@ Applique le rituel de démarrage. CHECK FACTUEL D'ABORD, jamais de mémoire :
   ✅ v5.0.1 RELEASÉE le 2026-11-23 : PR #19 squash `21dec9b`, tag annoté `v5.0.1` sur ce commit,
     GitHub Release ni draft ni prerelease (vérifié à l'API). CI main run 45262852332 : 4 gates
     lues au log, aucun `skipped`.
-  ▶ RESTE (session RUNTIME, pas ici) : re-pin sur **v5.0.1** — jamais v5.0.0, qui ne porte PAS
+  ▶ RESTE (session RUNTIME, pas ici) : re-pin sur **v5.1.0** (contient v5.0.1) — jamais v5.0.0, qui ne porte PAS
     K1/K3 (le runtime épingle par TAG, `catalogTag`, selon ce tracker, non re-vérifié côté
     runtime) — puis corpus live P11 (wf-000-p11-direct-solicitation) sur GO de Guy.
   ✅ fast-uri : FAIT, voir plus haut. Plus aucun lot ouvert DANS ce repo.

@@ -7,7 +7,11 @@
 ---
 
 ## [Unreleased]
-> Model: Claude Opus 5.6 (recommended-models lot)
+
+---
+
+## [5.1.0] — 2026-12-26 — Recommended models move to the 5.6 line
+> Model: Claude Opus 5.6 (models lot, release) · Claude Opus 5.5 (security, code-review and documentation lots)
 
 ### 🔄 Changed
 - **Recommended models move to the 5.6 line**: `claude-opus-4-8` and `claude-opus-5-5` →

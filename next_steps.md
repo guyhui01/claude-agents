@@ -31,7 +31,8 @@ Applique le rituel de démarrage. CHECK FACTUEL D'ABORD, jamais de mémoire :
     active, `tool_choice` forcé refusé en 400).
   ⚠ DONNÉES CLIENT : Opus 5.6 impose 30 jours de rétention sauf accord zéro rétention, et la 5.6
     n'a pas de profil Bedrock `eu` (doc Anthropic, 2026-12-26). À peser avant un run WF-008 réel.
-  ▫ À DÉCIDER : Haiku 4.5 → 5.5 et Fable 5 → 5.2, non couverts par la décision.
+  ⛔ DÉCIDÉ par Guy le 2026-12-26 : Haiku 4.5 et Fable 5 restent tels quels, pas d'actualité —
+    ne pas re-proposer.
 
 ✅ ITEM 3 (backlog claude-config) — CLOS le 2026-12-07, 2 PR mergées en squash.
   PR #23 (`c37d13f`) — 1 ligne en PRIORITY 1 de skills/tech-lead/code-review.md (le

@@ -167,7 +167,7 @@ YOUR CAPABILITIES:
 
 def analyze_document(document_text: str, question: str) -> str:
     response = client.messages.create(
-        model="claude-sonnet-5",
+        model="claude-sonnet-5-6",
         max_tokens=2000,
         system=SYSTEM_PROMPT,
         messages=[
@@ -178,7 +178,7 @@ def analyze_document(document_text: str, question: str) -> str:
             }
         ]
     )
-    return response.content[0].text
+    return "".join(b.text for b in response.content if b.type == "text")
 ```
 
 ### Meta-evaluation prompt (Self-critique)

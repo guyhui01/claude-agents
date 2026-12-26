@@ -121,7 +121,9 @@ class BedrockClient:
     def invoke_with_streaming(
         self,
         prompt: str,
-        model_id: str = "anthropic.claude-sonnet-5",
+        # Inference profile ID, not the base ID. As of 2026-12, Sonnet 5.6 has only `global` and
+        # `us` profiles: if data must stay in the EU, pick a model with an `eu` profile.
+        model_id: str = "global.anthropic.claude-sonnet-5-6",
         max_tokens: int = 4096,
     ) -> Iterator[str]:
         """Bedrock invocation with streaming."""
@@ -232,20 +234,35 @@ with Run(experiment_name="fine-tuning-llm", sagemaker_session=session) as run:
     },
     {
       "Effect": "Allow",
-      "Action": ["bedrock:InvokeModel"],
-      "Resource": "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-sonnet-5*"
+      "Action": ["bedrock:InvokeModel*"],
+      "Resource": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/global.anthropic.claude-sonnet-5-6"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel*"],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-sonnet-5-6",
+        "arn:aws:bedrock:::foundation-model/anthropic.claude-sonnet-5-6"
+      ],
+      "Condition": {
+        "StringLike": {
+          "bedrock:InferenceProfileArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/global.anthropic.claude-sonnet-5-6"
+        }
+      }
     },
     {
       "Effect": "Deny",
       "Action": "*",
       "Resource": "*",
       "Condition": {
-        "StringNotEquals": {"aws:RequestedRegion": ["eu-west-1", "us-east-1"]}
+        "StringNotEquals": {"aws:RequestedRegion": ["eu-west-1", "us-east-1", "unspecified"]}
       }
     }
   ]
 }
 ```
+
+> `unspecified` is the region AWS reports for global cross-Region inference: without it, the Deny blocks the `global.` profile. Remove it, and the global profile, if requests must stay in the listed regions.
 
 ## Deliverables
 - AWS architecture diagram (Draw.io / Lucidchart)

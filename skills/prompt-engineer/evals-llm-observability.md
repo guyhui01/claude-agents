@@ -48,7 +48,7 @@ business_metrics:
 # Typical structure of a Claude evals pipeline
 eval_pipeline = {
     "dataset": "eval_set.jsonl",          # questions + reference answers
-    "judge_model": "claude-opus-5-5",     # LLM judge
+    "judge_model": "claude-opus-5-6",     # LLM judge
     "metrics": [
         "groundedness",
         "answer_relevance",

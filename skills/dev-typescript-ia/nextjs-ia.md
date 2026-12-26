@@ -31,7 +31,7 @@ export const runtime = "edge"  // Edge runtime for minimal latency
 export async function POST(req: Request) {
   const { messages } = await req.json()
   const result = streamText({
-    model: anthropic("claude-opus-5-5"),
+    model: anthropic("claude-opus-5-6"),
     system: "You are an expert Agile PO assistant.",
     messages,
     maxTokens: 2048
@@ -51,7 +51,7 @@ import { z } from "zod"
 
 export async function generateUserStory(feature: string) {
   const { object } = await generateObject({
-    model: anthropic("claude-opus-5-5"),
+    model: anthropic("claude-opus-5-6"),
     schema: UserStorySchema,
     prompt: `Generate a User Story for: ${feature}`
   })
@@ -93,7 +93,7 @@ Specify: Next.js version · LLM provider · features (chat, generation, tools) �
 ## Sources
 - **Next.js** — nextjs.org (Vercel): App Router, Server Actions, Route Handlers (Next.js **15/16**, + React 19)
 - **Vercel AI SDK** — ai-sdk.dev (`streamText`, `generateObject`) · **Zod** — zod.dev
-- **Anthropic** `@ai-sdk/anthropic` — current model **`claude-opus-5-5`**
+- **Anthropic** `@ai-sdk/anthropic` — current model **`claude-opus-5-6`**
 
 ## See also
 - [`vercel-ai-sdk.md`](vercel-ai-sdk.md) — SDK APIs used in the routes

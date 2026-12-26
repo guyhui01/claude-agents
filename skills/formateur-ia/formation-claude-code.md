@@ -90,8 +90,8 @@ Data             Managed by Anthropic      Configurable (no-logging opt)
 │  memory/MEMORY.md        → Memory index             │
 ├─────────────────────────────────────────────────────┤
 │  AVAILABLE MODELS                                   │
-│  claude-opus-5-5    → Complex reasoning             │
-│  claude-sonnet-5  → Everyday tasks                │
+│  claude-opus-5-6    → Complex reasoning             │
+│  claude-sonnet-5-6  → Everyday tasks                │
 │  claude-haiku-4-5   → Simple scripts                │
 └─────────────────────────────────────────────────────┘
 ```
@@ -134,7 +134,7 @@ Specify: **profile** (dev / PO / consultant / mixed), **desired module** (A / B 
 - **Anthropic** — *Claude Code* documentation (CLAUDE.md, MCP, hooks) & *Messages API* — [docs.anthropic.com](https://docs.anthropic.com/)
 - **Anthropic** — *Prompt Engineering Guide*
 - **Anthropic** — *Model Context Protocol (MCP)* (2024)
-- Up-to-date models: **Claude Opus 4.8 / Sonnet 5 / Haiku 4.5** (tier policy)
+- Up-to-date models: **Claude Opus 5.6 / Sonnet 5.6 / Haiku 4.5** (tier policy)
 
 ## Anti-patterns
 - Training on the tool with no data-governance and security framing

@@ -15,7 +15,7 @@ import { generateText } from "ai"
 import { anthropic } from "@ai-sdk/anthropic"
 
 const { text } = await generateText({
-  model: anthropic("claude-opus-5-5"),
+  model: anthropic("claude-opus-5-6"),
   prompt: "Explain RAG in 3 sentences",
   system: "You are an AI expert. Respond in English."
 })
@@ -28,7 +28,7 @@ import { streamText } from "ai"
 export async function POST(req: Request) {
   const { messages } = await req.json()
   const result = streamText({
-    model: anthropic("claude-opus-5-5"),
+    model: anthropic("claude-opus-5-6"),
     messages,
     system: "You are an Agile PO assistant."
   })
@@ -42,7 +42,7 @@ import { generateObject } from "ai"
 import { z } from "zod"
 
 const { object } = await generateObject({
-  model: anthropic("claude-opus-5-5"),
+  model: anthropic("claude-opus-5-6"),
   schema: z.object({
     userStory: z.string(),
     acceptanceCriteria: z.array(z.string()),
@@ -65,7 +65,7 @@ const searchTool = tool({
 })
 
 const result = await generateText({
-  model: anthropic("claude-opus-5-5"),
+  model: anthropic("claude-opus-5-6"),
   tools: { search: searchTool },
   maxSteps: 5,  // Max number of agent iterations
   prompt: userMessage
@@ -104,7 +104,7 @@ Specify: framework (Next.js App Router?) · LLM provider · tools need · struct
 
 ## Sources
 - **Vercel AI SDK** — ai-sdk.dev (AI SDK **5**, July 2025: UIMessage/ModelMessage typing, native SSE, Agent class) · npm `ai`
-- **Anthropic SDK / provider** `@ai-sdk/anthropic` — docs.anthropic.com · current model **`claude-opus-5-5`**
+- **Anthropic SDK / provider** `@ai-sdk/anthropic` — docs.anthropic.com · current model **`claude-opus-5-6`**
 - **Zod** — zod.dev (structured output validation)
 
 ## See also

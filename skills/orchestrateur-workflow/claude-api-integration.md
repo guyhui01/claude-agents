@@ -30,7 +30,7 @@ async function callAgent(
   agentRole: string,
   agentInstructions: string,
   userMessage: string,
-  model = "claude-sonnet-5"
+  model = "claude-sonnet-5-6"
 ): Promise<string> {
   const response = await client.messages.create({
     model,
@@ -39,7 +39,7 @@ async function callAgent(
     messages: [{ role: "user", content: userMessage }],
   });
 
-  return response.content[0].type === "text" ? response.content[0].text : "";
+  return response.content.map((b) => (b.type === "text" ? b.text : "")).join("");
 }
 
 // Usage
@@ -108,10 +108,10 @@ const results = await runSequentialChain(wf001Steps, clientBrief);
 
 ```typescript
 // The agent's system prompt is cached (5 min TTL)
-// Saving: up to 90% on repeated input tokens
+// Saving: up to 95% on repeated input tokens
 
 const response = await client.messages.create({
-  model: "claude-sonnet-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 4096,
   system: [
     {
@@ -158,7 +158,7 @@ async function callAgentWithTools(systemPrompt: string, userMessage: string) {
   // Agentic loop — continue until stop_reason = "end_turn"
   while (true) {
     const response = await client.messages.create({
-      model: "claude-sonnet-5",
+      model: "claude-sonnet-5-6",
       max_tokens: 4096,
       system: systemPrompt,
       tools,
@@ -196,7 +196,7 @@ async function callAgentWithTools(systemPrompt: string, userMessage: string) {
 ```typescript
 async function streamAgent(systemPrompt: string, userMessage: string) {
   const stream = await client.messages.stream({
-    model: "claude-sonnet-5",
+    model: "claude-sonnet-5-6",
     max_tokens: 4096,
     system: systemPrompt,
     messages: [{ role: "user", content: userMessage }],
@@ -226,7 +226,7 @@ function estimateTokens(text: string): number {
 }
 
 // Guardrails for long workflows
-// Claude Sonnet 5 / Opus 4.8 = 1M context window (2026)
+// Claude Sonnet 5.6 / Opus 5.6 = 1M context window (2026)
 const MAX_CONTEXT_TOKENS = 1_000_000;
 const SAFETY_MARGIN_TOKENS = 8_192; // Safety margin for response + tools
 
@@ -273,14 +273,14 @@ Specify: the language (TypeScript / Python), the target model, the number of age
 
 ## Anti-patterns
 - ❌ **API key exposed client-side**: leak → server-side calls only
-- ❌ **Hardcoded model** scattered around: maintenance → centralize the ID (Opus 4.8 for reasoning / Sonnet 5 for runtime)
+- ❌ **Hardcoded model** scattered around: maintenance → centralize the ID (Opus 5.6 for reasoning / Sonnet 5.6 for runtime)
 - ❌ **No retry/backoff** on `RateLimitError`: failures at peak → exponential backoff + jitter
 - ❌ **Ignoring prompt caching** on large system prompts (> 1024 tokens): extra cost → ephemeral `cache_control`
 - ❌ **Estimating tokens loosely with no margin**: window overflow → safety margin (8K) + real counting
 
 ## Sources
-- **Anthropic API** — docs.anthropic.com (Messages, **prompt caching** read ≈0.1× input, **Batch API** −50%, tool use, streaming) · header `anthropic-version: 2023-06-01` (current)
-- Models: **`claude-opus-5-5`** (reasoning) · **`claude-sonnet-5`** (runtime, 1M context)
+- **Anthropic API** — docs.anthropic.com (Messages, **prompt caching** read ≈0.05× input on Opus/Sonnet 5.6, **Batch API** −50%, tool use, streaming) · header `anthropic-version: 2023-06-01` (current)
+- Models: **`claude-opus-5-6`** (reasoning) · **`claude-sonnet-5-6`** (runtime, 1M context)
 
 ## See also
 - [`langgraph-crewai-patterns.md`](langgraph-crewai-patterns.md) — orchestration patterns on this SDK

@@ -22,10 +22,10 @@ tools = [{
 def run_agent(user_message: str) -> str:
     messages = [{"role": "user", "content": user_message}]
     while True:
-        response = client.messages.create(model="claude-opus-5-5",
+        response = client.messages.create(model="claude-opus-5-6",
             max_tokens=4096, tools=tools, messages=messages)
         if response.stop_reason == "end_turn":
-            return response.content[0].text
+            return "".join(b.text for b in response.content if b.type == "text")
         # Execute the requested tools
         tool_results = []
         for block in response.content:
@@ -66,7 +66,7 @@ from langchain_anthropic import ChatAnthropic
 memory = SqliteSaver.from_conn_string("./agent_memory.db")
 
 agent = create_react_agent(
-    model=ChatAnthropic(model="claude-opus-5-5"),
+    model=ChatAnthropic(model="claude-opus-5-6"),
     tools=[search_tool, calculator_tool, write_file_tool],
     checkpointer=memory,
 )
@@ -107,7 +107,7 @@ def calculator(expression: str) -> str:
     return str(eval(expression, {"__builtins__": {}}))
 
 tools = [search_documents, calculator]
-llm_with_tools = ChatAnthropic(model="claude-opus-5-5").bind_tools(tools)
+llm_with_tools = ChatAnthropic(model="claude-opus-5-6").bind_tools(tools)
 
 # 3. "agent" node: the LLM decides (final answer OR tool call)
 def agent_node(state: AgentState) -> dict:

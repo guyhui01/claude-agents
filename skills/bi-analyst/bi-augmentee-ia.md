@@ -89,7 +89,7 @@ client = anthropic.Anthropic()
 
 def analyze_bi_data(csv_data: str, context: str) -> str:
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=2048,
         system="You always respond in English, concisely and decision-oriented.",
         messages=[{
@@ -97,12 +97,12 @@ def analyze_bi_data(csv_data: str, context: str) -> str:
             "content": ANALYSIS_PROMPT.format(context=context, data=csv_data)
         }]
     )
-    return message.content[0].text
+    return "".join(b.text for b in message.content if b.type == "text")
 
 # Generate DAX from a business description
 def generate_dax(metric_description: str, model_context: str) -> str:
     message = client.messages.create(
-        model="claude-sonnet-5",
+        model="claude-sonnet-5-6",
         max_tokens=1024,
         messages=[{
             "role": "user",
@@ -115,7 +115,7 @@ Data model context:
 Provide only the DAX code with comments."""
         }]
     )
-    return message.content[0].text
+    return "".join(b.text for b in message.content if b.type == "text")
 ```
 
 ## Tableau Pulse — Insight configuration

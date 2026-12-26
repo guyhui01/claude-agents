@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   const { messages } = await req.json()
 
   const result = streamText({
-    model: anthropic("claude-opus-5-5"),
+    model: anthropic("claude-opus-5-6"),
     messages,
     system: "You are an expert assistant."
   })
@@ -93,12 +93,12 @@ Specify: deployment provider (Vercel, Cloudflare) · auth need · request volume
 - ❌ **In-memory local rate limiting**: ineffective in multi-region edge → distributed store (Upstash Redis)
 - ❌ **`maxDuration` too short** for long generations: timeout mid-stream → calibrate it
 - ❌ **Auth only in middleware** without route-side control: bypass possible → defense in depth
-- ❌ **Hardcoded model**: centralize the ID (`claude-opus-5-5`)
+- ❌ **Hardcoded model**: centralize the ID (`claude-opus-5-6`)
 
 ## Sources
 - **Vercel Edge Functions / Edge Runtime** — vercel.com/docs/functions · **Vercel AI SDK** — ai-sdk.dev
 - **Cloudflare Workers AI** — developers.cloudflare.com/workers-ai (e.g., `@cf/meta/llama-3.1-8b-instruct`)
-- **Upstash Redis** (serverless rate limiting) — upstash.com · current model **`claude-opus-5-5`**
+- **Upstash Redis** (serverless rate limiting) — upstash.com · current model **`claude-opus-5-6`**
 
 ## See also
 - [`nextjs-ia.md`](nextjs-ia.md) — Next.js routes and runtime

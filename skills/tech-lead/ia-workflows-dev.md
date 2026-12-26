@@ -41,7 +41,7 @@ claude
 /code-review                    # Review the current diff (correctness + simplifications)
 /code-review --fix              # Review + apply fixes to the working tree
 /code-review --comment          # Post findings as PR comments
-/code-review ultra <PR#>        # Multi-agent cloud review (Opus 4.8)
+/code-review ultra <PR#>        # Multi-agent cloud review
 
 /simplify                       # Equivalent to /code-review --fix (refactor only)
 /verify                         # Launch the app, test real behavior
@@ -152,11 +152,11 @@ client = anthropic.Anthropic()
 
 def review_pr(diff: str) -> str:
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=2048,
         messages=[{"role": "user", "content": REVIEW_PROMPT.format(diff=diff)}]
     )
-    return message.content[0].text
+    return "".join(b.text for b in message.content if b.type == "text")
 ```
 
 ## AI best practices in a dev team

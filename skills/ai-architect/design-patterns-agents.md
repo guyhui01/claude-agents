@@ -70,7 +70,7 @@ class State(TypedDict):
     messages: list
     next: str  # name of the next agent or "FINISH"
 
-llm = ChatAnthropic(model="claude-opus-5-5")
+llm = ChatAnthropic(model="claude-opus-5-6")
 MEMBERS = ["researcher", "analyst", "writer"]
 
 def supervisor_node(state: State) -> Command[Literal[*MEMBERS, "FINISH"]]:

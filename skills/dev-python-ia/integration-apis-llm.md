@@ -12,13 +12,13 @@ client = anthropic.Anthropic(api_key="...")
 
 # Basic call
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Explain RAG"}]
 )
 
 # Streaming
-with client.messages.stream(model="claude-opus-5-5", max_tokens=1024,
+with client.messages.stream(model="claude-opus-5-6", max_tokens=1024,
     messages=[{"role": "user", "content": prompt}]) as stream:
     for text in stream.text_stream:
         print(text, end="", flush=True)
@@ -44,7 +44,7 @@ import litellm
 
 # Same interface for every provider
 response = await litellm.acompletion(
-    model="anthropic/claude-opus-5-5",  # or "openai/<model-id>", "mistral/<model-id>"
+    model="anthropic/claude-opus-5-6",  # or "openai/<model-id>", "mistral/<model-id>"
     messages=[{"role": "user", "content": prompt}]
 )
 ```
@@ -52,7 +52,7 @@ response = await litellm.acompletion(
 ## Cost optimization
 | Technique | Estimated saving |
 |---|---|
-| **Prompt Caching** (Anthropic) | up to 90% on repeated prompts |
+| **Prompt Caching** (Anthropic) | up to 95% on repeated prompts (Opus/Sonnet 5.6) |
 | **Batch API** (Anthropic/OpenAI) | 50% reduction when real-time isn't needed |
 | **Smaller model** (Haiku vs Opus) | 90% cheaper, enough for simple tasks |
 | **Capped max tokens** | Avoids needlessly long responses |

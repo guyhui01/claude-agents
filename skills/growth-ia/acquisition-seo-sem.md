@@ -169,11 +169,11 @@ REQUIREMENTS:
 Format: Markdown with YAML frontmatter."""
 
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=8000,
         messages=[{"role": "user", "content": prompt}],
     )
-    return response.content[0].text
+    return "".join(b.text for b in response.content if b.type == "text")
 ```
 
 ## Google Ads — Campaign Structure

@@ -77,7 +77,7 @@ logger = logging.getLogger(__name__)
 
 MAX_ATTEMPTS: Final = 3
 MAX_TOKENS: Final = 1024
-DEFAULT_MODEL: Final = "claude-sonnet-5"
+DEFAULT_MODEL: Final = "claude-sonnet-5-6"
 
 # Transient Anthropic errors: rate limit, server overload, timeout
 TRANSIENT_ERRORS = (
@@ -107,7 +107,7 @@ async def call_claude(
         max_tokens=max_tokens,
         messages=[{"role": "user", "content": prompt}],
     )
-    text = response.content[0].text
+    text = "".join(b.text for b in response.content if b.type == "text")
     logger.info(
         "llm.call.success",
         extra={

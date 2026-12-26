@@ -48,9 +48,9 @@ Expected answer (the landscape moves very fast → the METHOD matters more than 
 
   Reason by TIER and by CRITERIA, not by instant ranking:
   · FRONTIER (complex reasoning, agents, advanced code):
-    Claude Opus 4.8 · competing frontier families (OpenAI GPT, Google Gemini, xAI Grok, DeepSeek)
+    Claude Opus 5.6 · competing frontier families (OpenAI GPT, Google Gemini, xAI Grok, DeepSeek)
   · PRODUCTION (quality/cost balance, high volumes):
-    Claude Sonnet 5 · multimodal/economical alternatives as needed
+    Claude Sonnet 5.6 · multimodal/economical alternatives as needed
   · FAST / SIMPLE (latency, scripts):
     Claude Haiku 4.5 · competing "flash/mini" models
   · SOVEREIGNTY / ON-PREMISE:

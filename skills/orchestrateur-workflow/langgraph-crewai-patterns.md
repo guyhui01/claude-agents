@@ -157,13 +157,13 @@ ${task.expectedOutput}
     `.trim();
 
     const response = await this.client.messages.create({
-      model: "claude-sonnet-5",
+      model: "claude-sonnet-5-6",
       max_tokens: 4096,
       system: [{ type: "text", text: agent.systemPrompt, cache_control: { type: "ephemeral" } }],
       messages: [{ role: "user", content: userMessage }],
     });
 
-    return response.content[0].type === "text" ? response.content[0].text : "";
+    return response.content.map((b) => (b.type === "text" ? b.text : "")).join("");
   }
 
   async kickoff(tasks: Task[]): Promise<Record<string, string>> {
@@ -218,13 +218,13 @@ class ClaudeMultiAgentConversation {
       : trigger;
 
     const response = await this.client.messages.create({
-      model: "claude-sonnet-5",
+      model: "claude-sonnet-5-6",
       max_tokens: 2048,
       system: systemPrompt,
       messages: [{ role: "user", content: userMessage }],
     });
 
-    const content = response.content[0].type === "text" ? response.content[0].text : "";
+    const content = response.content.map((b) => (b.type === "text" ? b.text : "")).join("");
 
     this.history.push({ agent: agentName, content, timestamp: new Date() });
     return content;

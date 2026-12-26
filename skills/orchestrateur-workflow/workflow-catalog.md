@@ -12,7 +12,7 @@ id: "WF-001"
 name: "AI Product Scoping"
 domain: "Agile & Product"
 estimated_duration: "45-90 min"
-recommended_model: "Sonnet 5"
+recommended_model: "Sonnet 5.6"
 certifications: ["PSPO1", "SAFe 6", "PMI-ACP"]
 usage_context: "Client brief → prioritized backlog + acceptance criteria"
 agents:
@@ -34,7 +34,7 @@ id: "WF-002"
 name: "Agile SAFe Delivery"
 domain: "Agile & Product"
 estimated_duration: "60-120 min"
-recommended_model: "Sonnet 5"
+recommended_model: "Opus 5.6"
 certifications: ["SAFe6 POPM", "SAFe6 Agilist", "SAFe LPM"]
 usage_context: "PI Planning → sprint backlog → progress reporting"
 agents:
@@ -56,7 +56,7 @@ id: "WF-003"
 name: "AI Application Launch"
 domain: "Dev & Technical"
 estimated_duration: "90-180 min"
-recommended_model: "Sonnet 5"
+recommended_model: "Opus 5.6"
 certifications: ["AWS SA", "TOGAF 10", "PMP"]
 usage_context: "Idea → architecture → code → deployment → security audit"
 agents:
@@ -78,7 +78,7 @@ id: "WF-004"
 name: "AI Consulting Engagement"
 domain: "Management & Consulting"
 estimated_duration: "60-90 min"
-recommended_model: "Sonnet 5"
+recommended_model: "Opus 5.6"
 certifications: ["PMP", "PROSCI", "CAP IABAC"]
 usage_context: "AI maturity audit → strategy → training plan → deliverables"
 agents:
@@ -100,7 +100,7 @@ id: "WF-005"
 name: "Strategic Intelligence & Growth"
 domain: "Management & Consulting"
 estimated_duration: "30-60 min"
-recommended_model: "Sonnet 5"
+recommended_model: "Sonnet 5.6"
 certifications: ["PMI-ACP", "SAFe LPM"]
 usage_context: "AI/tech intelligence → thought-leadership content → contractual review"
 agents:
@@ -120,8 +120,8 @@ id: "WF-006"
 name: "Pre-sales / Commercial Proposal"
 domain: "Management & Consulting"
 estimated_duration: "75-120 min"
-recommended_model: "Opus 4.8"
-model_rationale: "Strategic, high-commercial-stakes workflow (GO/NO-GO qualification, target architecture, person-day costing, pricing, prospect ROI) — Opus 4.8 recommended for CAC40/GAFA/unicorn clients"
+recommended_model: "Opus 5.6"
+model_rationale: "Strategic, high-commercial-stakes workflow (GO/NO-GO qualification, target architecture, person-day costing, pricing, prospect ROI) — Opus 5.6 recommended for CAC40/GAFA/unicorn clients"
 certifications: ["PMP", "CBAP", "TOGAF 10", "CFA", "CAP IABAC"]
 usage_context: "RFP received / qualified opportunity → qualification → scoping → architecture → schedule → costing → commercial proposal"
 agents:
@@ -147,7 +147,7 @@ id: "WF-007"
 name: "Client Engagement Onboarding D1-D5"
 domain: "Management & Consulting"
 estimated_duration: "45-75 min"
-recommended_model: "Sonnet 5"
+recommended_model: "Sonnet 5.6"
 certifications: ["PMP", "CBAP", "PROSCI"]
 usage_context: "Engagement signed → client context → kickoff plan → D1 deliverables → D5 scoping"
 agents:
@@ -170,7 +170,7 @@ id: "WF-008"
 name: "AI Act / GDPR Compliance Audit"
 domain: "Compliance & Governance"
 estimated_duration: "90-150 min"
-recommended_model: "Opus 4.8"
+recommended_model: "Opus 5.6"
 model_rationale: "Very-high-stakes regulatory workflow (AI Act risk-tier qualification, multi-article GDPR analysis, threat modeling, AI governance) — a qualification error = exposure to penalties of up to 7% of global revenue under the AI Act"
 certifications: ["CIPP/E", "DPO", "ISO 42001", "ISO 27001", "CISSP", "CDMP", "TOGAF 10"]
 usage_context: "AI system to audit → obligations mapping → architecture review → security → data → governance → report + remediation plan"
@@ -197,7 +197,7 @@ id: "WF-009"
 name: "IT/AI Recruitment"
 domain: "HR & Talent"
 estimated_duration: "60-90 min"
-recommended_model: "Sonnet 5"
+recommended_model: "Sonnet 5.6"
 certifications: ["SHRM-CP", "CBAP", "PHR", "CIPD L5", "CAP IABAC"]
 usage_context: "Need identified → job description → sourcing → assessment → selection → offer"
 agents:
@@ -220,7 +220,7 @@ id: "WF-010"
 name: "Project Post-mortem / Lessons Learned"
 domain: "Management & Consulting"
 estimated_duration: "45-75 min"
-recommended_model: "Sonnet 5"
+recommended_model: "Sonnet 5.6"
 certifications: ["PMP", "PRINCE2", "PROSCI", "ISTQB"]
 usage_context: "Project closed or major incident → collection → root-cause analysis → lessons-learned report → improvement plan"
 agents:
@@ -259,7 +259,7 @@ STEP 2 — Are there specific constraints?
   ○ Personal data / GDPR                         → Add JURIDIQUE-IA or WF-008
   ○ Short-term delivery (< 1 week)               → Max parallel mode
   ○ Executive-committee report required          → Add CHEF-PROJET-IA
-  ○ CAC40 / GAFA / unicorn client                → Opus 4.8 model recommended
+  ○ CAC40 / GAFA / unicorn client                → Opus 5.6 model recommended
   ○ Security incident / LLM vulnerability        → WF-010 + SECURITE-IA
 ```
 
@@ -272,7 +272,7 @@ id: "WF-00X"
 name: "[WORKFLOW NAME]"
 domain: "[Dev & Technical / Agile & Product / Management & Consulting]"
 estimated_duration: "[X-Y min]"
-recommended_model: "Sonnet 5"
+recommended_model: "Sonnet 5.6"
 certifications: []
 usage_context: "[Trigger → final result in 1 line]"
 agents: []

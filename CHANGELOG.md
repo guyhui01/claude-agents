@@ -7,6 +7,16 @@
 ---
 
 ## [Unreleased]
+> Model: Claude Opus 5.6 (recommended-models lot)
+
+### 🔄 Changed
+- **Recommended models move to the 5.6 line**: `claude-opus-4-8` and `claude-opus-5-5` →
+  `claude-opus-5-6`, `claude-sonnet-5` → `claude-sonnet-5-6`, in the 10 workflow cards
+  (`modele_recommande`, `modele_alternatif`, `modele_raison`), the skills, `START.md` and
+  `CLAUDE.md`. The runtime reads the two card fields: it is affected only when it re-pins
+  the catalog, and no live run on 5.6 backs these cards yet. Unchanged: dated records
+  (`audits/`, earlier entries here, the WF-002 output and use case), the sample eval report
+  in `evaluation-llm.md`, and the Haiku 4.5 / Fable 5 mentions.
 
 ### 🔒 Security
 - **`fast-uri` 3.1.8 → 3.1.9** (transitive, via `ajv` 8.20.0, dev scope): closes
@@ -16,6 +26,16 @@
   `overrides`, no `--force`, `ajv` unchanged. `npm audit` = 0.
 
 ### 🐛 Fixed
+- **Code samples read the reply by block type, not by position.** Thinking is always on in
+  the 5.6 line, so a response can start with a `thinking` block and `content[0].text` breaks.
+  17 reads fixed in 13 skills; the Haiku 4.5 samples are unchanged.
+- **`workflow-catalog.md` contradicted the cards**: it recommended Sonnet for WF-002, WF-003
+  and WF-004, whose cards recommend Opus. Aligned on the cards.
+- **`aws-architecture.md`**: the Bedrock sample now passes an inference profile ID
+  (`global.anthropic.claude-sonnet-5-6`), and its IAM policy grants what that profile needs.
+- **Prices**: the cost calculator in `prompt-optimization.md` uses the Sonnet 5.6 prices;
+  cache reads are 95% cheaper than input on Opus and Sonnet 5.6, not 90%.
+- **`tech-lead/ia-workflows-dev.md`** no longer names a model for `/code-review ultra`.
 - **`tech-lead/code-review.md` now checks the change against its requirements.** The
   checklist covered bugs, security, readability, design, performance and tests, but never
   asked whether the change does what its User Story requires. The skill claims ISTQB

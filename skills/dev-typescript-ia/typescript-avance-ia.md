@@ -33,7 +33,7 @@ const UserStorySchema = z.object({
 })
 
 const { object } = await generateObject({
-  model: anthropic("claude-opus-5-5"),
+  model: anthropic("claude-opus-5-6"),
   schema: UserStorySchema,
   prompt: "Generate a User Story for..."
 })
@@ -91,7 +91,7 @@ Specify: framework (Next.js, Node.js) · TypeScript version · existing librarie
 ## Sources
 - **TypeScript Handbook** — typescriptlang.org/docs (Microsoft; strict mode, discriminated unions, generics)
 - **Zod** — zod.dev (runtime validation + type inference) · **Vercel AI SDK** `generateObject` — ai-sdk.dev
-- **Anthropic SDK** `@anthropic-ai/sdk` (streaming, `RateLimitError`) — current model **`claude-opus-5-5`**
+- **Anthropic SDK** `@anthropic-ai/sdk` (streaming, `RateLimitError`) — current model **`claude-opus-5-6`**
 
 ## See also
 - [`integration-apis-llm-ts.md`](integration-apis-llm-ts.md) — retry/backoff and LLM error handling

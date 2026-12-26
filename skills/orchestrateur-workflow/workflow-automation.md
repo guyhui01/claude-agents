@@ -112,13 +112,13 @@ async function main() {
 
     console.log(`[ORCHESTRATOR] → ${step.agent}`);
     const result = await client.messages.create({
-      model: "claude-sonnet-5",
+      model: "claude-sonnet-5-6",
       max_tokens: 4096,
       system: [{ type: "text", text: systemPrompt, cache_control: { type: "ephemeral" } }],
       messages: [{ role: "user", content: userMessage }],
     });
 
-    const output = result.content[0].type === "text" ? result.content[0].text : "";
+    const output = result.content.map((b) => (b.type === "text" ? b.text : "")).join("");
     outputs.set(step.agent, output);
     writeFileSync(`outputs/${step.agent.toLowerCase()}.md`, output);
     console.log(`[${step.agent}] ✅`);
@@ -155,7 +155,7 @@ main().catch(console.error);
           "content-type": "application/json"
         },
         "body": {
-          "model": "claude-sonnet-5",
+          "model": "claude-sonnet-5-6",
           "max_tokens": 4096,
           "system": "You are an expert Business Analyst...",
           "messages": [
@@ -172,13 +172,13 @@ main().catch(console.error);
       "type": "n8n-nodes-base.httpRequest",
       "parameters": {
         "body": {
-          "model": "claude-sonnet-5",
+          "model": "claude-sonnet-5-6",
           "max_tokens": 4096,
           "system": "You are a Product Owner Scrum Expert...",
           "messages": [
             {
               "role": "user",
-              "content": "Write 8 US from: {{ $node['Business Analyst'].json.content[0].text }}"
+              "content": "Write 8 US from: {{ $node['Business Analyst'].json.content.filter(b => b.type === 'text').map(b => b.text).join('') }}"
             }
           ]
         }
@@ -192,7 +192,7 @@ main().catch(console.error);
         "databaseId": "{{ $env.NOTION_DB_ID }}",
         "properties": {
           "Title": "Workflow WF-001 — {{ $now }}",
-          "Content": "={{ $node['PO Scrum'].json.content[0].text }}"
+          "Content": "={{ $node['PO Scrum'].json.content.filter(b => b.type === 'text').map(b => b.text).join('') }}"
         }
       }
     }
@@ -277,7 +277,7 @@ SLACK_BOT_TOKEN=xoxb-...
 SLACK_CHANNEL_ID=C...
 
 # Workflow config
-DEFAULT_MODEL=claude-sonnet-5
+DEFAULT_MODEL=claude-sonnet-5-6
 MAX_TOKENS=4096
 LOG_LEVEL=info
 ```
@@ -302,7 +302,7 @@ Specify: the target automation tool (GitHub Actions / n8n / Make / webhook), the
 
 ## Sources
 - **GitHub Actions** — docs.github.com/actions · **n8n** — docs.n8n.io · **Make** — make.com
-- **Anthropic SDK / Messages API** — docs.anthropic.com (header `anthropic-version: 2023-06-01`, current) · model `claude-sonnet-5` for high-volume runtime
+- **Anthropic SDK / Messages API** — docs.anthropic.com (header `anthropic-version: 2023-06-01`, current) · model `claude-sonnet-5-6` for high-volume runtime
 
 ## See also
 - [`trigger-management.md`](trigger-management.md) — triggers and events

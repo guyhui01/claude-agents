@@ -40,7 +40,7 @@ const tools = {
 
 // Usage in streamText
 const result = streamText({
-  model: anthropic("claude-opus-5-5"),
+  model: anthropic("claude-opus-5-6"),
   tools,
   maxSteps: 10,
   messages
@@ -109,7 +109,7 @@ Specify: tools to implement · available backend APIs · actions requiring confi
 
 ## Sources
 - **Vercel AI SDK** — ai-sdk.dev (tool calling; AI SDK 5: `inputSchema`/`outputSchema`, `stopWhen`, Agent class)
-- **Anthropic Tool Use** — docs.anthropic.com/tool-use · current model **`claude-opus-5-5`**
+- **Anthropic Tool Use** — docs.anthropic.com/tool-use · current model **`claude-opus-5-6`**
 - **Zod** — zod.dev (tool parameter schemas)
 
 ## See also

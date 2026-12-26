@@ -21,6 +21,16 @@ Applique le rituel de démarrage. CHECK FACTUEL D'ABORD, jamais de mémoire :
   ⚠ `main` exige une PR (ruleset `require-pr`) ; un push direct passe en « Bypassed rule
   violations » (admin). Même un commit de tracker passe par une PR — CLAUDE.md corrigé en ce sens.
 
+▶ LOT « MODÈLES 5.6 » (décidé par Guy le 2026-12-26) — branche `refactor/models-5-6`, commit local.
+  Fait : opus-4-8 et opus-5-5 → opus-5-6, sonnet-5 → sonnet-5-6 (cartes, skills, START, CLAUDE) ;
+  lectures `content[0]` corrigées. Détail et exclusions : CHANGELOG [Unreleased].
+  ▶ RESTE : push + PR sur ordre de Guy. Puis release, re-pin et smoke live côté RUNTIME :
+    le runtime lit ces champs et sa compatibilité 5.6 n'est PAS vérifiée (réflexion toujours
+    active, `tool_choice` forcé refusé en 400).
+  ⚠ DONNÉES CLIENT : Opus 5.6 impose 30 jours de rétention sauf accord zéro rétention, et la 5.6
+    n'a pas de profil Bedrock `eu` (doc Anthropic, 2026-12-26). À peser avant un run WF-008 réel.
+  ▫ À DÉCIDER : Haiku 4.5 → 5.5 et Fable 5 → 5.2, non couverts par la décision.
+
 ✅ ITEM 3 (backlog claude-config) — CLOS le 2026-12-07, 2 PR mergées en squash.
   PR #23 (`c37d13f`) — 1 ligne en PRIORITY 1 de skills/tech-lead/code-review.md (le
     changement satisfait les critères d'acceptation de sa story). Manque PROUVÉ contre ISTQB
@@ -84,9 +94,8 @@ Applique le rituel de démarrage. CHECK FACTUEL D'ABORD, jamais de mémoire :
   Preuves : trafic 14 j = aucun chemin de skill visité ; `gh search code` = 0 référence publique ;
   repos locaux = 0 ; Guy confirme n'avoir publié aucun lien profond. Mesure prévue au 2026-10-09
   ABANDONNÉE : elle ne pouvait plus révéler qu'un lien de tiers, que nous ne pourrions pas réparer.
-  ▫ HORS PÉRIMÈTRE, décision à part : les 10 workflows portent `claude-opus-4-8` en
-  `modele_recommande` / `modele_alternatif` — champ LU par le runtime (`dispatch/plan.ts`) et
-  adossé à des preuves live ⟹ ne pas le changer ici.
+  ✅ Modèles des 10 cartes (alors hors périmètre) : décision prise par Guy le 2026-12-26, voir le
+  lot « modèles 5.6 » en tête.
   ▫ CONDITIONNEL (consigné 2026-09-26) — preuve de PORTABILITÉ des skills hors Claude Code. À
   déclencher UNIQUEMENT si une affirmation de portabilité est envisagée (« portable d'un agent à
   l'autre », « votre agent, quel qu'il soit ») ; aucune phrase publiée n'en dépend aujourd'hui

@@ -194,14 +194,14 @@ agent_iter_gauge = meter.create_gauge(
 )
 
 @tracer.start_as_current_span("llm.call")
-def call_llm(prompt: str, model: str = "claude-sonnet-5") -> str:
+def call_llm(prompt: str, model: str = "claude-sonnet-5-6") -> str:
     response = client.messages.create(model=model, max_tokens=1024,
         messages=[{"role": "user", "content": prompt}])
     # Cost = input × input_price + output × output_price (Anthropic pricing)
     cost = (response.usage.input_tokens * INPUT_PRICE[model]
             + response.usage.output_tokens * OUTPUT_PRICE[model]) / 1_000_000
     token_cost_counter.add(cost, {"model": model, "endpoint": "agent"})
-    return response.content[0].text
+    return "".join(b.text for b in response.content if b.type == "text")
 ```
 
 ### OpenTelemetry — Python instrumentation
